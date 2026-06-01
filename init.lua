@@ -91,31 +91,30 @@ local function moveFocusedWindow(frameForScreen)
     local win = hs.window.focusedWindow()
     if win then
         local screen = win:screen()
-        local f = screen:frame()
-        win:setFrame(frameForScreen(f))
+        win:setFrame(frameForScreen(screen:frame(), win:frame()))
     end
 end
 
 hs.hotkey.bind({"ctrl", "option"}, "left", function()
-    moveFocusedWindow(function(f)
+    moveFocusedWindow(function(f, _)
         return {x = f.x, y = f.y, w = f.w // 2, h = f.h}
     end)
 end)
 
 hs.hotkey.bind({"ctrl", "option"}, "right", function()
-    moveFocusedWindow(function(f)
+    moveFocusedWindow(function(f, _)
         return {x = f.x + f.w // 2, y = f.y, w = f.w // 2, h = f.h}
     end)
 end)
 
 hs.hotkey.bind({"ctrl", "option"}, "up", function()
-    moveFocusedWindow(function(f)
-        return {x = f.x, y = f.y, w = f.w, h = f.h // 2}
+    moveFocusedWindow(function(f, wf)
+        return {x = wf.x, y = f.y, w = wf.w, h = f.h // 2}
     end)
 end)
 
 hs.hotkey.bind({"ctrl", "option"}, "down", function()
-    moveFocusedWindow(function(f)
-        return {x = f.x, y = f.y + f.h // 2, w = f.w, h = f.h // 2}
+    moveFocusedWindow(function(f, wf)
+        return {x = wf.x, y = f.y + f.h // 2, w = wf.w, h = f.h // 2}
     end)
 end)

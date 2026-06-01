@@ -25,8 +25,8 @@
 | `cmd + ]` | 鼠标移动到最右侧屏幕，并聚焦该屏幕最后使用的窗口 |
 | `ctrl + option + left` | 当前窗口移动到当前屏幕左半边 |
 | `ctrl + option + right` | 当前窗口移动到当前屏幕右半边 |
-| `ctrl + option + up` | 当前窗口移动到当前屏幕上半边 |
-| `ctrl + option + down` | 当前窗口移动到当前屏幕下半边 |
+| `ctrl + option + up` | 保持当前窗口宽度，移动到当前屏幕上半边 |
+| `ctrl + option + down` | 保持当前窗口宽度，移动到当前屏幕下半边 |
 
 ## 解决的困难
 
