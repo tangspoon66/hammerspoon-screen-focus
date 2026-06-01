@@ -87,20 +87,35 @@ hs.hotkey.bind({"cmd"}, "]", function()
 end)
 
 -- 窗口分屏
-hs.hotkey.bind({"ctrl", "option"}, "left", function()
+local function moveFocusedWindow(frameForScreen)
     local win = hs.window.focusedWindow()
     if win then
         local screen = win:screen()
         local f = screen:frame()
-        win:setFrame({x = f.x, y = f.y, w = f.w // 2, h = f.h})
+        win:setFrame(frameForScreen(f))
     end
+end
+
+hs.hotkey.bind({"ctrl", "option"}, "left", function()
+    moveFocusedWindow(function(f)
+        return {x = f.x, y = f.y, w = f.w // 2, h = f.h}
+    end)
 end)
 
 hs.hotkey.bind({"ctrl", "option"}, "right", function()
-    local win = hs.window.focusedWindow()
-    if win then
-        local screen = win:screen()
-        local f = screen:frame()
-        win:setFrame({x = f.x + f.w // 2, y = f.y, w = f.w // 2, h = f.h})
-    end
+    moveFocusedWindow(function(f)
+        return {x = f.x + f.w // 2, y = f.y, w = f.w // 2, h = f.h}
+    end)
+end)
+
+hs.hotkey.bind({"ctrl", "option"}, "up", function()
+    moveFocusedWindow(function(f)
+        return {x = f.x, y = f.y, w = f.w, h = f.h // 2}
+    end)
+end)
+
+hs.hotkey.bind({"ctrl", "option"}, "down", function()
+    moveFocusedWindow(function(f)
+        return {x = f.x, y = f.y + f.h // 2, w = f.w, h = f.h // 2}
+    end)
 end)
